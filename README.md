@@ -79,3 +79,22 @@ This project demonstrates practical skills in data cleaning, data modelling, DAX
 It converts raw sales data into meaningful insights that support business decision-making.
 
 **Developed by:** Kavin Prashad
+
+
+
+## Dashboard Screenshots
+
+### 1. Sales Executive Overview
+![Sales Overview](Dashboard%20Screenshots/01_Sales_Overview.png)
+
+### 2. Product Sales Analysis
+![Product Analysis](Dashboard%20Screenshots/02_Product_Analysis.png)
+
+### 3. Customer Segmentation Analysis
+![Customer Analysis](Dashboard%20Screenshots/03_Customer_Analysis.png)
+
+### 4. Employee Performance Analysis
+![Employee Analysis](Dashboard%20Screenshots/04_Employee_Analysis.png)
+
+### 5. Shipping Analysis
+![Shipping Analysis](Dashboard%20Screenshots/05_Shipping_Analysis.png)
