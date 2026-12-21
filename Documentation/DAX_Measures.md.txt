@@ -1,0 +1,115 @@
+# DAX Measures – Sales Order Management Dashboard
+
+## 1. Total Revenue
+
+```dax
+Total Revenue =
+SUMX(
+    OrderDetails,
+    OrderDetails[Quantity] *
+    RELATED(Products[Price])
+)
+```
+
+Purpose: Calculates total sales revenue using product price multiplied by quantity sold.
+
+## 2. Total Orders
+
+```dax
+Total Orders =
+DISTINCTCOUNT(Orders[OrderID])
+```
+
+Purpose: Counts the unique sales orders.
+
+## 3. Total Quantity Sold
+
+```dax
+Total Quantity Sold =
+SUM(OrderDetails[Quantity])
+```
+
+Purpose: Calculates the total quantity of products sold.
+
+## 4. Total Customers
+
+```dax
+Total Customers =
+DISTINCTCOUNT(Customer[CustomerID])
+```
+
+Purpose: Counts the unique customers in the customer table.
+
+## 5. Buying Customers
+
+```dax
+Buying Customers =
+DISTINCTCOUNT(Orders[CustomerID])
+```
+
+Purpose: Counts customers who have placed orders.
+
+## 6. Total Products
+
+```dax
+Total Products =
+DISTINCTCOUNT(Products[ProductID])
+```
+
+Purpose: Counts the products available in the catalogue.
+
+## 7. Average Selling Price
+
+```dax
+Avg Selling Price =
+AVERAGE(Products[Price])
+```
+
+Purpose: Calculates the average listed price of products.
+
+## 8. Average Orders per Customer
+
+```dax
+Average Orders per Customer =
+DIVIDE(
+    DISTINCTCOUNT(Orders[OrderID]),
+    DISTINCTCOUNT(Orders[CustomerID]),
+    0
+)
+```
+
+Purpose: Calculates the average number of orders placed by each buying customer.
+
+## 9. Average Orders per Shipper
+
+```dax
+Average Orders per Shipper =
+DIVIDE(
+    DISTINCTCOUNT(Orders[OrderID]),
+    DISTINCTCOUNT(Orders[ShipperID]),
+    0
+)
+```
+
+Purpose: Calculates the average number of orders handled per shipper.
+
+## 10. Shipper Order Contribution %
+
+```dax
+Shipper Order Contribution % =
+DIVIDE(
+    DISTINCTCOUNT(Orders[OrderID]),
+    CALCULATE(
+        DISTINCTCOUNT(Orders[OrderID]),
+        ALL(Shippers[ShipperName]),
+        ALL(Shippers[ShipperID])
+    ),
+    0
+)
+```
+
+Purpose: Calculates each shipper's percentage contribution to total orders.
+
+## Conclusion
+
+DAX measures were used to calculate important business metrics and support interactive dashboard analysis.
